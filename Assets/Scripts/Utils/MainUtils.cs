@@ -131,4 +131,20 @@ public class MainUtils
         int widthDp = ScreenUtils.ConvertPixelsToDp(Screen.width);
         return widthDp > 0 ? Screen.width / (float)widthDp : Screen.dpi / 160f;
     }
+
+    public static void PauseGame()
+    {
+        if (Time.timeScale == 0f) return;
+        Time.timeScale = 0f;
+        AudioListener.pause = true;
+        Debug.Log("Игра на паузе");
+    }
+
+    public static void ResumeGame()
+    {
+        if (Time.timeScale != 0f) return;
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        Debug.Log("Игра возобновлена");
+    }
 }

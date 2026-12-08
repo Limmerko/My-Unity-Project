@@ -19,24 +19,21 @@ public class YRewardedAd : MonoBehaviour
     private String message = "";
 
     private RewardedAdLoader rewardedAdLoader;
-    private YandexMobileAds.RewardedAd rewardedAd;
 
+    private bool rewardEarned;
+    // что выдать после просмотра
+    private Action pendingReward;
 
     public void Awake()
     {
         this.rewardedAdLoader = new RewardedAdLoader();
     }
 
-    private void RequestRewardedAd()
+    public void RequestRewardedAd()
     {
         this.DisplayMessage("RewardedAd is not ready yet");
         //Sets COPPA restriction for user age under 13
         YandexAds.SetAgeRestricted(true);
-
-        if (this.rewardedAd != null)
-        {
-            this.rewardedAd.Destroy();
-        }
 
         // Replace demo Unit ID 'demo-rewarded-yandex' with actual Ad Unit ID
         string adUnitId = "demo-rewarded-yandex"; // TODO поменять на реальное значение 
@@ -48,22 +45,26 @@ public class YRewardedAd : MonoBehaviour
         this.DisplayMessage("Rewarded Ad is requested");
     }
 
-    private void ShowRewardedAd()
+    public void ShowRewardedAd(Action onReward)
     {
-        if (this.rewardedAd == null)
+        if (AddManager.rewardedAd == null)
         {
             this.DisplayMessage("RewardedAd is not ready yet");
             return;
         }
 
-        this.rewardedAd.OnAdClicked += this.HandleAdClicked;
-        this.rewardedAd.OnAdShown += this.HandleAdShown;
-        this.rewardedAd.OnAdFailedToShow += this.HandleAdFailedToShow;
-        this.rewardedAd.OnAdImpression += this.HandleImpression;
-        this.rewardedAd.OnAdDismissed += this.HandleAdDismissed;
-        this.rewardedAd.OnRewarded += this.HandleRewarded;
+        pendingReward = onReward;
+        rewardEarned = false;
+        AddManager.rewardedAd.OnAdClicked += this.HandleAdClicked;
+        AddManager.rewardedAd.OnAdShown += this.HandleAdShown;
+        AddManager.rewardedAd.OnAdFailedToShow += this.HandleAdFailedToShow;
+        AddManager.rewardedAd.OnAdImpression += this.HandleImpression;
+        AddManager.rewardedAd.OnAdDismissed += this.HandleAdDismissed;
+        AddManager.rewardedAd.OnRewarded += this.HandleRewarded;
 
-        this.rewardedAd.Show();
+        MainUtils.PauseGame();
+        AddManager.rewardedAd.Show();
+        Debug.Log("Реклама с наградой показана!");
     }
 
     private AdRequest CreateAdRequest(string adUnitId)
@@ -82,7 +83,7 @@ public class YRewardedAd : MonoBehaviour
     public void HandleAdLoaded(YandexMobileAds.RewardedAd rewardedAd)
     {
         this.DisplayMessage("HandleAdLoaded event received");
-        this.rewardedAd = rewardedAd;
+        AddManager.rewardedAd = rewardedAd;
     }
 
     public void HandleAdFailedToLoad(AdFailedToLoadEventArgs args)
@@ -105,8 +106,17 @@ public class YRewardedAd : MonoBehaviour
     {
         this.DisplayMessage("HandleAdDismissed event received");
 
-        this.rewardedAd.Destroy();
-        this.rewardedAd = null;
+        MainUtils.ResumeGame();
+        if (rewardEarned)
+        {
+            pendingReward?.Invoke();// Выдача награды
+        }
+        pendingReward = null;
+        rewardEarned = false;
+        AddManager.rewardedAd.Destroy();
+        AddManager.rewardedAd = null;
+
+        RequestRewardedAd(); // подгружаем следующую
     }
 
     public void HandleImpression(object sender, ImpressionData impressionData)
@@ -118,12 +128,20 @@ public class YRewardedAd : MonoBehaviour
     public void HandleRewarded(object sender, Reward args)
     {
         this.DisplayMessage($"HandleRewarded event received: amout = {args.amount}, type = {args.type}");
+        rewardEarned = true;
     }
 
     public void HandleAdFailedToShow(object sender, AdFailureEventArgs args)
     {
         this.DisplayMessage(
             $"HandleAdFailedToShow event received with message: {args.Message}");
+
+        AddManager.rewardedAd.Destroy();
+        AddManager.rewardedAd = null;
+        pendingReward = null;
+
+        MainUtils.ResumeGame();
+        RequestRewardedAd(); // подгружаем следующую
     }
 
     #endregion

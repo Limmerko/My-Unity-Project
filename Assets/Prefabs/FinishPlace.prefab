@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6792271805675450616}
   - component: {fileID: 3701405457776582274}
   - component: {fileID: 2884368227825094737}
+  - component: {fileID: 5430900612396139245}
   m_Layer: 0
   m_Name: ButtonAd
   m_TagString: Untagged
@@ -147,6 +148,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundOnClick: {fileID: 3701405457776582274}
   buttonAnimationObject: {fileID: 7806128957436498799}
+  addReqardedScript: {fileID: 5430900612396139245}
 --- !u!82 &3701405457776582274
 AudioSource:
   m_ObjectHideFlags: 0
@@ -251,6 +253,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5096477460012325}
   m_CullTransparentMesh: 1
+--- !u!114 &5430900612396139245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5096477460012325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93c52467d7befe7479eeaaab32176aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4943774237852610970
 GameObject:
   m_ObjectHideFlags: 0

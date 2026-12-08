@@ -10,6 +10,7 @@ namespace Buttons
     {
         [SerializeField] private AudioSource soundOnClick; // Звук нажатия на кнопку
         [SerializeField] private GameObject buttonAnimationObject; // Анимация исчезновения кнопки
+        [SerializeField] private YRewardedAd addReqardedScript; // Скрипт рекламы c наградой
 
         private SpriteRenderer _spriteRenderer;
 
@@ -21,24 +22,30 @@ namespace Buttons
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            PlayerPrefs.SetInt("MaxFinishTiles", Statics.MaxFinishTiles + 1);
-            PlayerPrefs.Save();
-            _spriteRenderer.color = Statics.IsClickableColor;
             MainUtils.Vibrate();
-            DisappearingAnimation();
+            _spriteRenderer.color = Statics.IsClickableColor;
         }
 
         public void OnPointerDown(PointerEventData eventData)
         {
             _spriteRenderer.color = Statics.IsNotClickableColor;
             MainUtils.PlaySound(soundOnClick);
+            addReqardedScript.ShowRewardedAd(addFinishPlace);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             _spriteRenderer.color = Statics.IsClickableColor;
         }
-        
+
+        private void addFinishPlace()
+        {
+            PlayerPrefs.SetInt("MaxFinishTiles", Statics.MaxFinishTiles + 1);
+            PlayerPrefs.Save();
+            _spriteRenderer.color = Statics.IsClickableColor;
+            DisappearingAnimation();
+        }
+
         private void DisappearingAnimation()
         {
             gameObject.SetActive(false);

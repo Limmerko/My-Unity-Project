@@ -42,6 +42,7 @@ public class MainScript : MonoBehaviour
     [SerializeField] private RectTransform hintRefreshButton; // Кнопка с подсказкой "Перемешать" (нужна для положения баннера с рекламой)
     [SerializeField] private YBannerAd adBannerScript; // Скрипт баннера с рекламной
     [SerializeField] private YInterstitialAd addInterstitialScript; // Скрипт полностраничной рекламы
+    [SerializeField] private YRewardedAd addReqardedScript; // Скрипт рекламы c наградой
     [SerializeField] private GameObject placeForBanner; // Задный фон баннера с рекламой
 
     private Animation _backgroundPanelAnim; // Анимация фона паузы
@@ -853,6 +854,7 @@ public class MainScript : MonoBehaviour
         }
 
         addInterstitialScript.RequestInterstitial();
+        addReqardedScript.RequestRewardedAd();
     }
 
     private void EnablePlaceForBanner()

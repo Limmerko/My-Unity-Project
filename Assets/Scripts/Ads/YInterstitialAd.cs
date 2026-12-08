@@ -74,25 +74,9 @@ public class YInterstitialAd : MonoBehaviour
         AddManager.interstitial.OnAdImpression += this.HandleImpression;
         AddManager.interstitial.OnAdDismissed += this.HandleAdDismissed;
 
-        PauseGame();
+        MainUtils.PauseGame();
         AddManager.interstitial.Show();
-        Debug.Log("Реклама показана!");
-    }
-
-    private void PauseGame()
-    {
-        if (Time.timeScale == 0f) return;
-        Time.timeScale = 0f;
-        AudioListener.pause = true;
-        Debug.Log("Игра на паузе");
-    }
-
-    private void ResumeGame()
-    {
-        if (Time.timeScale != 0f) return;
-        Time.timeScale = 1f;
-        AudioListener.pause = false;
-        Debug.Log("Игра возобновлена");
+        Debug.Log("Полностраничная реклама показана!");
     }
 
     private AdRequest CreateAdRequest(string adUnitId)
@@ -135,8 +119,8 @@ public class YInterstitialAd : MonoBehaviour
       
         AddManager.interstitial.Destroy();
         AddManager.interstitial = null;
-        
-        ResumeGame();
+
+        MainUtils.ResumeGame();
     }
 
     public void HandleImpression(object sender, ImpressionData impressionData)
@@ -150,7 +134,8 @@ public class YInterstitialAd : MonoBehaviour
         this.DisplayMessage($"HandleAdFailedToShow event received with message: {args.Message}");
         AddManager.interstitial.Destroy();
         AddManager.interstitial = null;
-        ResumeGame();
+
+        MainUtils.ResumeGame();
     }
 
     #endregion
