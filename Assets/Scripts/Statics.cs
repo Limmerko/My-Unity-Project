@@ -37,7 +37,7 @@ public static class Statics
     
     public static readonly List<Level> AllLevels = new() // Список всех уровней
     {
-        new Level("Level0", Levels.Level0, 2, 3, 6),
+        new Level("Level0", Levels.Level0, 2, 3, 7),
         new Level("Level28", Levels.Level28, 7, 11, 7),
         new Level("Level7", Levels.Level7, 6, 11, 6),
         new Level("Level27", Levels.Level27, 8, 13, 7),

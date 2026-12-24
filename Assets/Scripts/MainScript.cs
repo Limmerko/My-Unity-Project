@@ -26,6 +26,7 @@ public class MainScript : MonoBehaviour
     [SerializeField] private GameObject losePanel; // Внутрення панель окончания игры
     [SerializeField] private GameObject nextLevelPanel; // Панель перехода на следующий уровень
     [SerializeField] private GameObject canvas;
+    [SerializeField] private RectTransform mat; // Мат под плитками
     [SerializeField] private GameObject background; // Фон 
     [SerializeField] private List<Sprite> allBackgroundSprites; // Все возможное картинки для фонаПри
     [SerializeField] private AudioSource soundCollectThreeTiles; // Звук сбора трех плиток
@@ -92,6 +93,7 @@ public class MainScript : MonoBehaviour
         PlayMusicOnAwake();
         DefineLevel();
         InitializeFinishPlace();
+        InitializeMat();
         InitializedTypes();
         InitializedBricks();
         InitializeBackGround();
@@ -132,7 +134,7 @@ public class MainScript : MonoBehaviour
     {
         int levelPref = PlayerPrefs.GetInt("Level", 0);
         _level = Statics.AllLevels[levelPref];
-        // _level = Statics.AllLevels[DefineLevelByName("Level78")]; // Только для тестирования
+        // _level = Statics.AllLevels[DefineLevelByName("Level4")]; // Только для тестирования
 
         Debug.Log("Выбран уровень " + _level.Name);
         Debug.Log("Ширина: " + _level.Width);
@@ -436,6 +438,58 @@ public class MainScript : MonoBehaviour
         float bottomWorldY = minY * (_brickSize / 2) + colliderBottomLocal * _brickSize;
 
         return Camera.main.WorldToScreenPoint(new Vector3(0, bottomWorldY, 0)).y;
+    }
+
+    /**
+      * Y Верхнего края самой верхней плитки уровня в пикселях экрана
+      */
+    private float GetHighestBrickTopOnScreen()
+    {
+        float maxY = _level.Bricks.Max(b => (float)b.Y);
+        BoxCollider2D collider = brickPrefab.GetComponent<BoxCollider2D>();
+        float colliderTopLocal = collider.offset.y + collider.size.y / 2;
+        float topWorldY = maxY * (_brickSize / 2) + colliderTopLocal * _brickSize;
+        return Camera.main.WorldToScreenPoint(new Vector3(0, topWorldY, 0)).y;
+    }
+
+    /**
+     * Инициализация мата под плитками на фоне
+     */
+    private void InitializeMat()
+    {
+        if (mat == null || _level.Bricks.Count == 0)
+            return;
+
+        RectTransform parent = mat.parent as RectTransform;
+        Canvas matCanvas = mat.GetComponent<Canvas>().rootCanvas;
+        Camera uiCamera = matCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : matCanvas.worldCamera;
+        float bottom = GetLowestBrickBottomOnScreen();
+        float top = GetHighestBrickTopOnScreen();
+        float margin = (top - bottom) * 0.03f;
+        bottom -= margin * 4;
+        top += margin * 2;
+        float matMinHeightFraction = 0.3f; // Доля высоты безопасной области
+
+        Rect safeArea = Screen.safeArea;
+        float minHeight = Mathf.Clamp01(matMinHeightFraction) * safeArea.height;
+        if (top - bottom < minHeight)
+        {
+            float center = (top + bottom) / 2;
+            float minBottom = Mathf.Clamp(center - minHeight / 2, safeArea.yMin, safeArea.yMax - minHeight);
+            bottom = Mathf.Min(bottom, minBottom);
+            top = Mathf.Max(top, minBottom + minHeight);
+        }
+
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, new Vector2(0, bottom), uiCamera, out Vector2 localBottom) &&
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, new Vector2(0, top), uiCamera, out Vector2 localTop))
+        {
+            Vector2 offsetMin = mat.offsetMin;
+            Vector2 offsetMax = mat.offsetMax;
+            offsetMin.y = localBottom.y - (parent.rect.yMin + mat.anchorMin.y * parent.rect.height);
+            offsetMax.y = localTop.y - (parent.rect.yMin + mat.anchorMax.y * parent.rect.height);
+            mat.offsetMin = offsetMin;
+            mat.offsetMax = offsetMax;
+        }
     }
 
     /**

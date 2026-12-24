@@ -32,7 +32,7 @@ public class Level
         Bricks = bricks;
         CountTypes = countTypes;
         Complexity = complexity;
-        Width = width;
+        Width = width + 1; // TODO специальное увелечение для корректного отображения уровней
     }
 
     private int CalcWidth(List<InitialBrick> bricks)

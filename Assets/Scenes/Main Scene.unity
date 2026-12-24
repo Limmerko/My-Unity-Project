@@ -8081,6 +8081,7 @@ MonoBehaviour:
   losePanel: {fileID: 1758415782}
   nextLevelPanel: {fileID: 594414509}
   canvas: {fileID: 1037609009}
+  mat: {fileID: 1253864551}
   background: {fileID: 273551766}
   allBackgroundSprites:
   - {fileID: 21300000, guid: 5639254aba27a34459a99c31c01edd21, type: 3}
