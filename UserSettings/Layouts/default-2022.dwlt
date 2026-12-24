@@ -165,7 +165,7 @@ MonoBehaviour:
     x: 0
     y: 0
     width: 1427
-    height: 729
+    height: 854
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
@@ -188,7 +188,7 @@ MonoBehaviour:
     x: 0
     y: 0
     width: 389
-    height: 729
+    height: 854
   m_MinSize: {x: 200, y: 200}
   m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 13}
@@ -214,7 +214,7 @@ MonoBehaviour:
     x: 389
     y: 0
     width: 1038
-    height: 729
+    height: 854
   m_MinSize: {x: 102, y: 121}
   m_MaxSize: {x: 4002, y: 4021}
   m_ActualView: {fileID: 16}
@@ -235,23 +235,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: ConsoleWindow
+  m_Name: ProjectBrowser
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
     serializedVersion: 2
     x: 0
-    y: 729
+    y: 854
     width: 1427
-    height: 258
-  m_MinSize: {x: 100, y: 100}
-  m_MaxSize: {x: 4000, y: 4000}
+    height: 133
+  m_MinSize: {x: 231, y: 271}
+  m_MaxSize: {x: 10001, y: 10021}
   m_ActualView: {fileID: 12}
   m_Panes:
-  - {fileID: 18}
   - {fileID: 12}
-  m_Selected: 1
-  m_LastSelected: 0
+  - {fileID: 18}
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -287,21 +287,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 1
-  m_Script: {fileID: 12003, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 12014, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_MinSize: {x: 100, y: 100}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 230, y: 250}
+  m_MaxSize: {x: 10000, y: 10000}
   m_TitleContent:
-    m_Text: Console
-    m_Image: {fileID: 111653112392082826, guid: 0000000000000000d000000000000000, type: 0}
+    m_Text: Project
+    m_Image: {fileID: -7501376956915960154, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 802
+    y: 927
     width: 1426
-    height: 237
+    height: 112
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -312,6 +312,118 @@ MonoBehaviour:
     m_LastAppliedPresetName: Default
     m_SaveData: []
     m_OverlaysVisible: 1
+  m_SearchFilter:
+    m_NameFilter: 
+    m_ClassNames: []
+    m_AssetLabels: []
+    m_AssetBundleNames: []
+    m_ReferencingInstanceIDs: 
+    m_SceneHandles: 
+    m_ShowAllHits: 0
+    m_SkipHidden: 0
+    m_SearchArea: 1
+    m_Folders:
+    - Assets/Sounds
+    m_Globs: []
+    m_OriginalText: 
+    m_ImportLogFlags: 0
+    m_FilterByTypeIntersection: 0
+  m_ViewMode: 1
+  m_StartGridSize: 96
+  m_LastFolders:
+  - Assets/Sounds
+  m_LastFoldersGridSize: 96
+  m_LastProjectPath: C:\Programs\Unity\Projects\My project
+  m_LockTracker:
+    m_IsLocked: 0
+  m_FolderTreeState:
+    scrollPos: {x: 0, y: 292}
+    m_SelectedIDs: 5e760000
+    m_LastClickedID: 30302
+    m_ExpandedIDs: 000000002c7600002e7600003076000032760000347600006076000000ca9a3b
+    m_RenameOverlay:
+      m_UserAcceptedRename: 0
+      m_Name: 
+      m_OriginalName: 
+      m_EditFieldRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      m_UserData: 0
+      m_IsWaitingForDelay: 0
+      m_IsRenaming: 0
+      m_OriginalEventType: 11
+      m_IsRenamingFilename: 1
+      m_ClientGUIView: {fileID: 10}
+    m_SearchString: 
+    m_CreateAssetUtility:
+      m_EndAction: {fileID: 0}
+      m_InstanceID: 0
+      m_Path: 
+      m_Icon: {fileID: 0}
+      m_ResourceFile: 
+  m_AssetTreeState:
+    scrollPos: {x: 0, y: 120}
+    m_SelectedIDs: 4e720000
+    m_LastClickedID: 29262
+    m_ExpandedIDs: 000000002c7600002e760000307600003276000034760000
+    m_RenameOverlay:
+      m_UserAcceptedRename: 0
+      m_Name: 
+      m_OriginalName: 
+      m_EditFieldRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      m_UserData: 0
+      m_IsWaitingForDelay: 0
+      m_IsRenaming: 0
+      m_OriginalEventType: 11
+      m_IsRenamingFilename: 1
+      m_ClientGUIView: {fileID: 0}
+    m_SearchString: 
+    m_CreateAssetUtility:
+      m_EndAction: {fileID: 0}
+      m_InstanceID: 0
+      m_Path: 
+      m_Icon: {fileID: 0}
+      m_ResourceFile: 
+  m_ListAreaState:
+    m_SelectedInstanceIDs: 
+    m_LastClickedInstanceID: 0
+    m_HadKeyboardFocusLastEvent: 0
+    m_ExpandedInstanceIDs: c6230000445d00008e730000207300003c710000665e0000e65d0000e85d00000e73000074760000f8710000fc710000d65e0000d85e0000685e0000ae5d0000b05d00008c5e0000e05d0000ea5d0000c85d0000cc5e0000265e0000bc5e0000fe5d0000ca5e0000d0ae0000d8ae000050b2000084ad0000b05e00004e6900009c7a0000f45e0000de960000e2960000fc96000032970000da5e0000105f000022600000aa6900006c5f0000909100002a900000a293000054890000248900005eab000052ab000056ab000062ab000046600000b2600000d28b00007462000088df00005e5f000052d700001a610000808c00003c610000e8a60000cc620000bc65000064610000e8780000aeaa00009a9600000a6100005a6100002061000064630000b66100000864000048b700002e640000ac610000de610000f4610000da6100009e610000ee9d0000529a00007e82000034860000fc610000f6b00000fc8b000066620000828c0000868c0000f0f00000f6f000003cfd0000000000001e66000074660000326600008cb500004c6600005466000058660000726600007c6600009c630000c0b70000466a0000b2f40000fa8400004a6b000042bc0000ec6f0000e86f00005e6d0000c26f0000c66f00007a6d0000766d0000826d000068920000649200007e6d00004c93000048930000ba6d0000e26d0000e66d000000720000ea6d0000e6720000e2720000fa6d0000c4730000c8730000aa740000a6740000066e0000887500008c7500000a6e00006a7600006e760000026e0000166e000074720000787200006e6e0000587300005c730000726e0000766e00001e7500001a7500007a6e0000fe75000002760000e4760000e0760000c6770000c2770000a4780000a87800008479000088790000f46d0000f66d0000f26d0000046e0000086e0000d06b0000526c0000ee820000e6820000ea8200008e3801008a38010092380100ac380100a8380100b0380100c8380100d0380100cc380100ec380100f0380100e83801006a3801006638010062380100f07d0000007000000e700000a2700000887300009272000094720000967200009270000038700000ee700000ea7000009a70000080710000e27100003a6c00001c6c0000806e0000
+    m_RenameOverlay:
+      m_UserAcceptedRename: 0
+      m_Name: 
+      m_OriginalName: 
+      m_EditFieldRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      m_UserData: 0
+      m_IsWaitingForDelay: 0
+      m_IsRenaming: 0
+      m_OriginalEventType: 11
+      m_IsRenamingFilename: 1
+      m_ClientGUIView: {fileID: 9}
+    m_CreateAssetUtility:
+      m_EndAction: {fileID: 0}
+      m_InstanceID: 0
+      m_Path: 
+      m_Icon: {fileID: 0}
+      m_ResourceFile: 
+    m_NewAssetIndexInList: -1
+    m_ScrollPosition: {x: 0, y: 0}
+    m_GridSize: 96
+  m_SkipHiddenPackages: 0
+  m_DirectoriesAreaWidth: 270
 --- !u!114 &13
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -335,7 +447,7 @@ MonoBehaviour:
     x: 0
     y: 73
     width: 388
-    height: 708
+    height: 833
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -351,21 +463,21 @@ MonoBehaviour:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs: 
       m_LastClickedID: 0
-      m_ExpandedIDs: c8baffff10bbffff38bdfffff0d9ffff06fbffff12670000b66700006469000094690000006b0000fe91000060920000ac93000048950000
+      m_ExpandedIDs: 06fbffff66690000
       m_RenameOverlay:
         m_UserAcceptedRename: 0
-        m_Name: GoBackPauseButton
-        m_OriginalName: GoBackPauseButton
+        m_Name: 
+        m_OriginalName: 
         m_EditFieldRect:
           serializedVersion: 2
           x: 0
           y: 0
           width: 0
           height: 0
-        m_UserData: 38458
+        m_UserData: 0
         m_IsWaitingForDelay: 0
         m_IsRenaming: 0
-        m_OriginalEventType: 0
+        m_OriginalEventType: 11
         m_IsRenamingFilename: 0
         m_ClientGUIView: {fileID: 8}
       m_SearchString: 
@@ -398,7 +510,7 @@ MonoBehaviour:
     x: 389
     y: 73
     width: 1036
-    height: 708
+    height: 833
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -454,22 +566,22 @@ MonoBehaviour:
       x: 0
       y: 21
       width: 1036
-      height: 687
-    m_Scale: {x: 0.24730021, y: 0.24730022}
-    m_Translation: {x: 518, y: 343.5}
+      height: 812
+    m_Scale: {x: 0.29229662, y: 0.29229662}
+    m_Translation: {x: 518, y: 406}
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
     m_MarginBottom: 0
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
-      x: -2094.62
+      x: -1772.1724
       y: -1389
-      width: 4189.24
+      width: 3544.3447
       height: 2778
     m_MinimalGUI: 1
-  m_defaultScale: 0.24730022
-  m_LastWindowPixelSize: {x: 1036, y: 708}
+  m_defaultScale: 0.29229662
+  m_LastWindowPixelSize: {x: 1036, y: 833}
   m_ClearInEditMode: 1
   m_NoCameraWarning: 1
   m_LowResolutionForAspectRatios: 01000101000000000000
@@ -993,7 +1105,7 @@ MonoBehaviour:
     x: 389
     y: 73
     width: 1036
-    height: 708
+    height: 833
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1352,9 +1464,9 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
-    m_Target: {x: -0.96095675, y: -0.19568574, z: 441.31317}
+    m_Target: {x: -0.3226741, y: 0.38070533, z: 955.79126}
     speed: 2
-    m_Value: {x: -0.96095675, y: -0.19568574, z: 441.31317}
+    m_Value: {x: -0.3226741, y: 0.38070533, z: 955.79126}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1404,9 +1516,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 2.490701
+    m_Target: 4.8862667
     speed: 2
-    m_Value: 2.490701
+    m_Value: 4.8862667
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1477,21 +1589,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 1
-  m_Script: {fileID: 12014, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 12003, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_MinSize: {x: 230, y: 250}
-  m_MaxSize: {x: 10000, y: 10000}
+  m_MinSize: {x: 100, y: 100}
+  m_MaxSize: {x: 4000, y: 4000}
   m_TitleContent:
-    m_Text: Project
-    m_Image: {fileID: -7501376956915960154, guid: 0000000000000000d000000000000000, type: 0}
+    m_Text: Console
+    m_Image: {fileID: 111653112392082826, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 802
+    y: 633
     width: 1426
-    height: 237
+    height: 406
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1502,118 +1614,6 @@ MonoBehaviour:
     m_LastAppliedPresetName: Default
     m_SaveData: []
     m_OverlaysVisible: 1
-  m_SearchFilter:
-    m_NameFilter: 
-    m_ClassNames: []
-    m_AssetLabels: []
-    m_AssetBundleNames: []
-    m_ReferencingInstanceIDs: 
-    m_SceneHandles: 
-    m_ShowAllHits: 0
-    m_SkipHidden: 0
-    m_SearchArea: 1
-    m_Folders:
-    - Assets/Sprites/Buttons
-    m_Globs: []
-    m_OriginalText: 
-    m_ImportLogFlags: 0
-    m_FilterByTypeIntersection: 0
-  m_ViewMode: 1
-  m_StartGridSize: 96
-  m_LastFolders:
-  - Assets/Sprites/Buttons
-  m_LastFoldersGridSize: 96
-  m_LastProjectPath: C:\Programs\Unity\Projects\My project
-  m_LockTracker:
-    m_IsLocked: 0
-  m_FolderTreeState:
-    scrollPos: {x: 0, y: 219}
-    m_SelectedIDs: 10a00000
-    m_LastClickedID: 40976
-    m_ExpandedIDs: 00000000307600003276000034760000367600003876000006a0000000ca9a3b
-    m_RenameOverlay:
-      m_UserAcceptedRename: 0
-      m_Name: 
-      m_OriginalName: 
-      m_EditFieldRect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      m_UserData: 0
-      m_IsWaitingForDelay: 0
-      m_IsRenaming: 0
-      m_OriginalEventType: 11
-      m_IsRenamingFilename: 1
-      m_ClientGUIView: {fileID: 10}
-    m_SearchString: 
-    m_CreateAssetUtility:
-      m_EndAction: {fileID: 0}
-      m_InstanceID: 0
-      m_Path: 
-      m_Icon: {fileID: 0}
-      m_ResourceFile: 
-  m_AssetTreeState:
-    scrollPos: {x: 0, y: 120}
-    m_SelectedIDs: 4e720000
-    m_LastClickedID: 29262
-    m_ExpandedIDs: 000000003076000032760000347600003676000038760000
-    m_RenameOverlay:
-      m_UserAcceptedRename: 0
-      m_Name: 
-      m_OriginalName: 
-      m_EditFieldRect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      m_UserData: 0
-      m_IsWaitingForDelay: 0
-      m_IsRenaming: 0
-      m_OriginalEventType: 11
-      m_IsRenamingFilename: 1
-      m_ClientGUIView: {fileID: 0}
-    m_SearchString: 
-    m_CreateAssetUtility:
-      m_EndAction: {fileID: 0}
-      m_InstanceID: 0
-      m_Path: 
-      m_Icon: {fileID: 0}
-      m_ResourceFile: 
-  m_ListAreaState:
-    m_SelectedInstanceIDs: 60920000
-    m_LastClickedInstanceID: 37472
-    m_HadKeyboardFocusLastEvent: 1
-    m_ExpandedInstanceIDs: c6230000445d00008e730000207300003c710000665e0000e65d0000e85d00000e73000074760000f8710000fc710000d65e0000d85e0000685e0000ae5d0000b05d00008c5e0000e05d0000ea5d0000c85d0000cc5e0000265e0000bc5e0000fe5d0000ca5e0000d0ae0000d8ae000050b2000084ad0000b05e00004e6900009c7a0000f45e0000de960000e2960000fc96000032970000da5e0000105f000022600000aa6900006c5f0000909100002a900000a293000054890000248900005eab000052ab000056ab000062ab000046600000b2600000d28b00007462000088df00005e5f000052d700001a610000808c00003c610000e8a60000cc620000bc65000064610000e8780000aeaa00009a9600000a6100005a6100002061000064630000b66100000864000048b700002e640000ac610000de610000f4610000da6100009e610000ee9d0000529a00007e82000034860000fc610000f6b00000fc8b000066620000828c0000868c0000f0f00000f6f000003cfd0000000000001e66000074660000326600008cb500004c6600005466000058660000726600007c6600009c630000c0b70000466a0000b2f40000fa8400004a6b000042bc0000ec6f0000e86f00005e6d0000c26f0000c66f00007a6d0000766d0000826d000068920000649200007e6d00004c93000048930000ba6d0000e26d0000e66d000000720000ea6d0000e6720000e2720000fa6d0000c4730000c8730000aa740000a6740000066e0000887500008c7500000a6e00006a7600006e760000026e0000166e000074720000787200006e6e0000587300005c730000726e0000766e00001e7500001a7500007a6e0000fe75000002760000e4760000e0760000c6770000c2770000a4780000a87800008479000088790000f46d0000f66d0000f26d0000046e0000086e0000d06b0000526c0000ee820000e6820000ea8200008e3801008a38010092380100ac380100a8380100b0380100c8380100d0380100cc380100ec380100f0380100e83801006a3801006638010062380100f07d0000007000000e700000a2700000887300009272000094720000967200009270000038700000ee700000ea7000009a70000080710000e27100003a6c00001c6c0000806e0000
-    m_RenameOverlay:
-      m_UserAcceptedRename: 0
-      m_Name: 
-      m_OriginalName: 
-      m_EditFieldRect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      m_UserData: 0
-      m_IsWaitingForDelay: 0
-      m_IsRenaming: 0
-      m_OriginalEventType: 11
-      m_IsRenamingFilename: 1
-      m_ClientGUIView: {fileID: 10}
-    m_CreateAssetUtility:
-      m_EndAction: {fileID: 0}
-      m_InstanceID: 0
-      m_Path: 
-      m_Icon: {fileID: 0}
-      m_ResourceFile: 
-    m_NewAssetIndexInList: -1
-    m_ScrollPosition: {x: 0, y: 0}
-    m_GridSize: 96
-  m_SkipHiddenPackages: 0
-  m_DirectoriesAreaWidth: 270
 --- !u!114 &19
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -1648,7 +1648,8 @@ MonoBehaviour:
     m_LastAppliedPresetName: Default
     m_SaveData: []
     m_OverlaysVisible: 1
-  m_ObjectsLockedBeforeSerialization: []
+  m_ObjectsLockedBeforeSerialization:
+  - {fileID: 5150580503333714020, guid: 5299e519416d38249a84e7f199f23ba8, type: 3}
   m_InstanceIDsLockedBeforeSerialization: 
   m_PreviewResizer:
     m_CachedPref: -151
@@ -1659,5 +1660,5 @@ MonoBehaviour:
   m_GlobalObjectId: 
   m_InspectorMode: 0
   m_LockTracker:
-    m_IsLocked: 0
+    m_IsLocked: 1
   m_PreviewWindow: {fileID: 0}

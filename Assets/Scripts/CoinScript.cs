@@ -47,17 +47,13 @@ public class CoinScript : MonoBehaviour
         {
             // Гарантированно устанавливаем точный финальный размер.
             transform.localScale = _targetSize;
-
             _text.text = PlayerPrefs.GetInt("Coins").ToString();
-
             Destroy(gameObject);
+            return;
         }
-        else
-        {
-            float speed = distanceFromStart <= 0.1f ? distanceFromStart + 0.7f : distance / 0.1f; // Замедление в самом начале
-            speed = speed >= 15f ? 15f : speed;
-            MainUtils.MoveToWaypoint(_targetPosition, gameObject, speed);
-        }
+        float speed = distanceFromStart <= 0.1f ? distanceFromStart + 0.7f : distance / 0.1f; // Замедление в самом начале
+        speed = speed >= 15f ? 15f : speed;
+        MainUtils.MoveToWaypoint(_targetPosition, gameObject, speed);
     }
 
     private void ChangeSize(float distanceFromStart)
@@ -69,11 +65,9 @@ public class CoinScript : MonoBehaviour
         }
 
         float progress = Mathf.Clamp01(distanceFromStart / _totalDistance);
-
         // В начале размер меняется немного быстрее, а ближе к цели плавно догоняет target.
         // При progress = 1 easedProgress тоже всегда равен 1, поэтому финальный размер точный.
         float easedProgress = 1f - Mathf.Pow(1f - progress, 2f);
-
         transform.localScale = Vector3.Lerp(_startSize, _targetSize, easedProgress);
     }
 }
