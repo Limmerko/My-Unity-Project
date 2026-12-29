@@ -13,6 +13,8 @@ public static class Statics
     
     public static Color IsNotClickableColor = Color.gray;
     
+    public static float FinishWaypointY; // Мировая координата центра места приземления
+
     public static bool LevelStart = false; // Уровень начат или нет
 
     public static List<Brick> LastMoves = new List<Brick>(); // Список ходов

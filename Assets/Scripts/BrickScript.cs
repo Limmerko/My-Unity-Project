@@ -143,7 +143,7 @@ public class BrickScript : MonoBehaviour, IPointerClickHandler, IPointerDownHand
     private void SetPositionWaypoints()
     {
         float sizeAdd = _sizeFinishBrick / 2;
-        float y = Camera.main.ScreenToWorldPoint(waypointPrefab.GetComponent<RectTransform>().transform.position).y;
+        float y = Statics.FinishWaypointY;
         _waypointsPrefabs.Add(new Vector3(-3.5f * sizeAdd, y, 0));
         _waypointsPrefabs.Add(new Vector3(-2.5f * sizeAdd, y, 0));
         _waypointsPrefabs.Add(new Vector3(-1.5f * sizeAdd, y, 0));

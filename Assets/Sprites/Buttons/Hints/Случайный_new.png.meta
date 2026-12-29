@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0c5924a017e4ea84096c7cf6909d3ab7
+guid: 023e50f266522ee418cb31049fb0eabe
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -134,7 +134,49 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: "\u0421\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0439_new_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 277
+        height: 317
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92616d5eeaa9c3b40a9ede4eb614cee9
+      internalID: 177614264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0421\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0439_new_1"
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 0
+        width: 277
+        height: 317
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e83c1ab0aa659be41b3d87bd7adf0ac2
+      internalID: -1336880994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -145,7 +187,9 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      "\u0421\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0439_new_0": 177614264
+      "\u0421\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0439_new_1": -1336880994
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

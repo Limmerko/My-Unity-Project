@@ -379,51 +379,79 @@ public class MainScript : MonoBehaviour
      */
     private void InitializeFinishPlace()
     {
-        // float y = waypointPrefab.transform.position.y;
-
         GameObject finishPlace = Instantiate(finishPlacePrefab, finishPlacePrefab.transform.position, Quaternion.identity);
         finishPlace.transform.localScale = new Vector3(_sizeFinishBrick, _sizeFinishBrick, 1);
         finishPlace.transform.SetParent(canvas.transform);
-        RectTransform finishPlaceRectTransform = finishPlace.GetComponent<RectTransform>();
 
         float yFinishPlace = calculateYFinishPlace(finishPlace);
-        waypointPrefab.transform.position = new Vector3(waypointPrefab.transform.position.x, yFinishPlace, waypointPrefab.transform.position.z);
-        finishPlaceRectTransform.anchoredPosition = new Vector3(-7, yFinishPlace);
-        setHintsPosition(yFinishPlace);
+        // yFinishPlace задан в экранных пикселях. Переводим его в мировые координаты.
+        Camera gameCamera = Camera.main;
+        SpriteRenderer landingButton = finishPlace.transform.Find("ButtonAd").GetComponent<SpriteRenderer>();
+        Vector3 buttonCenter = landingButton.bounds.center;
+        Vector3 screenPoint = gameCamera.WorldToScreenPoint(buttonCenter);
+        screenPoint.x = gameCamera.pixelRect.center.x;
+        screenPoint.y = yFinishPlace;
+        finishPlace.transform.position += gameCamera.ScreenToWorldPoint(screenPoint) - buttonCenter;
+
+        // Плитки летят к центру ButtonAd в мировых координатах.
+        Statics.FinishWaypointY = landingButton.bounds.center.y;
     }
 
     private float calculateYFinishPlace(GameObject finishPlace)
     {
         Rect safeArea = Screen.safeArea;
+        Canvas hintsCanvas = hintsPosition.GetComponentInParent<Canvas>().rootCanvas;
+        Camera uiCamera = hintsCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : hintsCanvas.worldCamera;
+        float hintsHeight = GetHintsScreenBounds(uiCamera).height;
+        SpriteRenderer sprite = finishPlace.transform.Find("ButtonAd").GetComponent<SpriteRenderer>();
+        Camera gameCamera = Camera.main;
+        float finishHeight = gameCamera.WorldToScreenPoint(sprite.bounds.max).y -
+                             gameCamera.WorldToScreenPoint(sprite.bounds.min).y;
 
-        float bannerSize = YBannerAd.bannerSize * MainUtils.DpToPixels(); // Размер баннера
-        float hintsSize = hintRefreshButton.rect.width; // Размер кнопки с подсказкой
-        var button = finishPlace.transform.Find("ButtonAd");
-        var sprite = button.GetComponent<SpriteRenderer>();
-        Vector3 bottom = Camera.main.WorldToScreenPoint(sprite.bounds.min);
-        Vector3 top = Camera.main.WorldToScreenPoint(sprite.bounds.max);
-        float finishPlaceSize = top.y - bottom.y; // Размер самого места приземления (Считает по кнопке с рекламой на ней)
-        float space = 40; // Отступ
-
-        float yWithoutBanner = safeArea.yMin + (space / 2) + hintsSize + space + (finishPlaceSize / 2);
+        // Отступы пропорциональны видимой высоте кнопки.
+        float space = gameCamera.WorldToScreenPoint(sprite.bounds.max).y -
+                      gameCamera.WorldToScreenPoint(sprite.bounds.min).y;
+        space *= 0.25f;
+        float bannerSize = YBannerAd.bannerSize * MainUtils.DpToPixels();
+        float hintsBottom = safeArea.yMin + space / 2;
+        float yWithoutBanner = hintsBottom + hintsHeight + space + finishHeight / 2;
         float yWithBanner = yWithoutBanner + bannerSize;
+        _isBannerFits = yWithBanner + finishHeight / 2 + space <= GetLowestBrickBottomOnScreen();
 
-        // Верхний край места приземления, если оставить под него баннер
-        float finishPlaceTop = yWithBanner + finishPlaceSize / 2;
-        _isBannerFits = finishPlaceTop + space <= GetLowestBrickBottomOnScreen();
-
-        float y = _isBannerFits ? yWithBanner : yWithoutBanner;
-        return y;
+        SetHintsBottomOnScreen(hintsBottom + (_isBannerFits ? bannerSize : 0), uiCamera);
+        return _isBannerFits ? yWithBanner : yWithoutBanner;
     }
 
-    private void setHintsPosition(float finishPlaceY)
+    private Rect GetHintsScreenBounds(Camera uiCamera)
     {
-        finishPlaceY -= hintRefreshButton.rect.height; // Минус размер кнопки подсказки
-        finishPlaceY -= 40f; // Минус отступ
+        Vector3[] corners = new Vector3[4];
+        float minY = float.PositiveInfinity;
+        float maxY = float.NegativeInfinity;
+        foreach (RectTransform child in hintsPosition)
+        {
+            if (!child.gameObject.activeInHierarchy)
+                continue;
+            child.GetWorldCorners(corners);
+            foreach (Vector3 corner in corners)
+            {
+                float y = RectTransformUtility.WorldToScreenPoint(uiCamera, corner).y;
+                minY = Mathf.Min(minY, y);
+                maxY = Mathf.Max(maxY, y);
+            }
+        }
 
-        hintsPosition.anchoredPosition = new Vector3(hintsPosition.position.x, finishPlaceY, hintsPosition.position.z);
+        return float.IsInfinity(minY) ? Rect.zero : Rect.MinMaxRect(0, minY, 0, maxY);
     }
 
+    private void SetHintsBottomOnScreen(float bottom, Camera uiCamera)
+    {
+        float currentBottom = GetHintsScreenBounds(uiCamera).yMin;
+        Vector2 pivot = RectTransformUtility.WorldToScreenPoint(uiCamera, hintsPosition.position);
+        pivot.y += bottom - currentBottom;
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                (RectTransform)hintsPosition.parent, pivot, uiCamera, out Vector3 worldPoint))
+            hintsPosition.position = worldPoint;
+    }
     /**
      * Y нижнего края самой нижней плитки уровня в пикселях экрана
      */
@@ -915,7 +943,21 @@ public class MainScript : MonoBehaviour
     {
         placeForBanner.SetActive(true);
         RectTransform rectTransform = placeForBanner.GetComponent<RectTransform>();
-        float y = Screen.safeArea.yMin + YBannerAd.bannerSize * MainUtils.DpToPixels();
-        rectTransform.anchoredPosition = new Vector3(0, y);
+        Rect safeArea = Screen.safeArea;
+        float height = YBannerAd.bannerSize * MainUtils.DpToPixels();
+        RectTransform parent = (RectTransform)rectTransform.parent;
+        Canvas rootCanvas = rectTransform.GetComponentInParent<Canvas>().rootCanvas;
+        Camera uiCamera = rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera;
+
+        // Переводим границы баннера из экранных пикселей в единицы Canvas.
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parent,
+                new Vector2(safeArea.xMin, safeArea.yMin), uiCamera, out Vector2 bottomLeft) &&
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(parent,
+                new Vector2(safeArea.xMax, safeArea.yMin + height), uiCamera, out Vector2 topRight))
+        {
+            rectTransform.sizeDelta = topRight - bottomLeft;
+            Vector2 anchorPoint = parent.rect.min + Vector2.Scale(parent.rect.size, rectTransform.anchorMin);
+            rectTransform.anchoredPosition = new Vector2((bottomLeft.x + topRight.x) / 2, topRight.y) - anchorPoint;
+        }
     }
 }
